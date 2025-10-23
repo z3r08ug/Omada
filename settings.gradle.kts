@@ -26,3 +26,4 @@ include(":core:domain")
 
 project(":core:domain").projectDir = file("core/domain")
 project(":core:util").projectDir = file("core/util")
+include(":core:network")
