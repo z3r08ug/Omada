@@ -22,3 +22,4 @@ dependencyResolutionManagement {
 rootProject.name = "Omada"
 include(":app")
 include(":core-util")
+include(":core-domain")
