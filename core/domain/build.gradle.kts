@@ -4,7 +4,7 @@ plugins {
 kotlin { jvmToolchain(17) }
 
 dependencies {
-    implementation(project(":core-util"))
+    implementation(project(":core:util"))
     api(libs.coroutines.core)
 
     testImplementation(libs.junit)

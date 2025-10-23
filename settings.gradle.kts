@@ -21,5 +21,8 @@ dependencyResolutionManagement {
 
 rootProject.name = "Omada"
 include(":app")
-include(":core-util")
-include(":core-domain")
+include(":core:util")
+include(":core:domain")
+
+project(":core:domain").projectDir = file("core/domain")
+project(":core:util").projectDir = file("core/util")
