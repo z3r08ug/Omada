@@ -5,7 +5,10 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class FlickrPhotosResponse(
-    @SerialName("photos") val photos: PhotosPageDto
+    @SerialName("photos") val photos: PhotosPageDto? = null,
+    val stat: String? = null,
+    val code: Int? = null,
+    val message: String? = null,
 )
 
 @Serializable
