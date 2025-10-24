@@ -19,11 +19,12 @@ data class PhotosPageDto(
 @Serializable
 data class PhotoDto(
     val id: String,
-    val title: String,
-    val farm: Int,
+    val owner: String,
+    val secret: String,
     val server: String,
-    val secret: String
-) {
-    val imageUrl: String
-        get() = "https://farm${farm}.staticflickr.com/${server}/${id}_${secret}.jpg"
-}
+    val farm: Int,
+    val title: String,
+    @SerialName("ispublic") val isPublic: Int = 1,
+    @SerialName("isfriend") val isFriend: Int = 0,
+    @SerialName("isfamily") val isFamily: Int = 0,
+)
