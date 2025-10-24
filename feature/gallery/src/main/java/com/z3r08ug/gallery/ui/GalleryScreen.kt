@@ -14,16 +14,23 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
 import com.z3r08ug.core.domain.model.Photo
+import com.z3r08ug.omada.feature.gallery.R
+import kotlinx.coroutines.delay
 
 @Composable
 fun GalleryScreen(
@@ -33,6 +40,14 @@ fun GalleryScreen(
     val photos by viewModel.photos.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     var query by remember { mutableStateOf("") }
+    val focusRequester = remember { FocusRequester() }
+    val keyboardController = LocalSoftwareKeyboardController.current
+
+    LaunchedEffect(Unit) {
+        delay(100)
+        focusRequester.requestFocus()
+        keyboardController?.show()
+    }
 
     Column(
         modifier = Modifier
@@ -44,20 +59,24 @@ fun GalleryScreen(
             onValueChange = {
                 query = it
             },
-            label = { Text("Search photos") },
+            label = { Text(stringResource(R.string.search_photos)) },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(8.dp)
+                .padding(dimensionResource(id = R.dimen.spacing_medium))
+                .focusRequester(focusRequester)
         )
 
         Button(
-            onClick = { viewModel.search(query) },
+            onClick = {
+                keyboardController?.hide()
+                viewModel.search(query)
+            },
             enabled = !isLoading,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 8.dp)
+                .padding(horizontal = dimensionResource(id = R.dimen.spacing_medium))
         ) {
-            Text("Search")
+            Text(stringResource(R.string.search))
         }
 
         if (isLoading) {
@@ -66,7 +85,7 @@ fun GalleryScreen(
 
         LazyVerticalGrid(
             columns = GridCells.Fixed(3),
-            contentPadding = PaddingValues(4.dp),
+            contentPadding = PaddingValues(dimensionResource(id = R.dimen.spacing_small)),
             modifier = Modifier.fillMaxSize()
         ) {
             items(photos) { photo ->
@@ -82,7 +101,7 @@ fun PhotoGridItem(photo: Photo) {
         model = photo.imageUrl,
         contentDescription = photo.title,
         modifier = Modifier
-            .padding(4.dp)
+            .padding(dimensionResource(id = R.dimen.spacing_small))
             .aspectRatio(1f)
     )
 }
