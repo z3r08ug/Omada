@@ -11,4 +11,6 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.truth)
     testImplementation(libs.coroutines.test)
+    testImplementation(project(":core:testing"))
+    testImplementation(libs.mockk)
 }

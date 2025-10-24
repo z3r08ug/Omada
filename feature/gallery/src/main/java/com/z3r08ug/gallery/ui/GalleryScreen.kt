@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedTextField
@@ -20,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -31,6 +33,7 @@ import coil.compose.AsyncImage
 import com.z3r08ug.core.domain.model.Photo
 import com.z3r08ug.omada.feature.gallery.R
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
 
 @Composable
 fun GalleryScreen(
@@ -42,11 +45,28 @@ fun GalleryScreen(
     var query by remember { mutableStateOf("") }
     val focusRequester = remember { FocusRequester() }
     val keyboardController = LocalSoftwareKeyboardController.current
+    val listState = rememberLazyGridState()
 
     LaunchedEffect(Unit) {
         delay(100)
         focusRequester.requestFocus()
         keyboardController?.show()
+    }
+
+    // Effect for pagination
+    LaunchedEffect(listState, isLoading) {
+        snapshotFlow { listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index }
+            .distinctUntilChanged()
+            .collect { lastVisibleItemIndex ->
+                if (lastVisibleItemIndex != null) {
+                    val totalItems = photos.size
+                    // Load more when the user is near the end of the list
+                    // and not already loading. A threshold of 6 items (2 rows) seems reasonable.
+                    if (totalItems > 0 && lastVisibleItemIndex >= totalItems - 6 && !isLoading) {
+                        viewModel.loadMore()
+                    }
+                }
+            }
     }
 
     Column(
@@ -85,6 +105,7 @@ fun GalleryScreen(
 
         LazyVerticalGrid(
             columns = GridCells.Fixed(3),
+            state = listState,
             contentPadding = PaddingValues(dimensionResource(id = R.dimen.spacing_small)),
             modifier = Modifier.fillMaxSize()
         ) {

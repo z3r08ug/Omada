@@ -24,28 +24,48 @@ class GalleryViewModel @Inject constructor(
     val isLoading: StateFlow<Boolean> = _isLoading
 
     private var currentPage = 1
-    private val perPage = 100
+    private val perPage = 30 // Using a smaller number to better demo pagination
+    private var currentQuery: String = ""
+    private var isLastPageReached = false
 
     fun search(raw: String) {
-        val query = raw.trim()
+        val newQuery = raw.trim()
+
+        // Reset for a new search
+        currentQuery = newQuery
+        currentPage = 1
+        isLastPageReached = false
+        _photos.value = emptyList()
+        loadMore()
+    }
+
+    fun loadMore() {
+        if (isLoading.value || isLastPageReached) return
 
         viewModelScope.launch {
             _isLoading.value = true
-            _photos.value = emptyList()
 
-            val result = if (query.isEmpty()) {
-                // Empty → fallback to "recent"
+            val result = if (currentQuery.isEmpty()) {
                 getRecentPhotos(GetRecentPhotos.Params(page = currentPage, perPage = perPage))
             } else {
-                // Non-empty → perform "search"
-                searchPhotos(SearchPhotos.Params(query = query, page = currentPage, perPage = perPage))
+                searchPhotos(SearchPhotos.Params(query = currentQuery, page = currentPage, perPage = perPage))
             }
 
             when (result) {
-                is ResultOf.Success -> _photos.value = result.value.items
-                is ResultOf.Error   -> result.throwable.printStackTrace()
+                is ResultOf.Success -> {
+                    val newPhotos = result.value.items
+                    if (newPhotos.isEmpty()) {
+                        isLastPageReached = true
+                    } else {
+                        _photos.value = _photos.value + newPhotos
+                        currentPage++
+                    }
+                }
+                is ResultOf.Error -> {
+                    result.throwable.printStackTrace()
+                    // Optionally expose error state to UI
+                }
             }
-
             _isLoading.value = false
         }
     }

@@ -36,4 +36,9 @@ dependencies {
     implementation(libs.coil.compose)
 
     testImplementation(libs.junit)
+    testImplementation(libs.mockk)
+    testImplementation(libs.coroutines.test)
+    testImplementation(project(":core:testing"))
+    testImplementation(libs.truth)
+    testImplementation(libs.turbine)
 }
