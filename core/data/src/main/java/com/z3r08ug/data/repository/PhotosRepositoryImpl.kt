@@ -8,9 +8,10 @@ import com.z3r08ug.data.mapper.toDomain
 import com.z3r08ug.network.FlickrApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
 
-class PhotosRepositoryImpl(
+class PhotosRepositoryImpl @Inject constructor(
     private val api: FlickrApi
 ) : PhotosRepository {
 

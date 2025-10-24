@@ -12,6 +12,7 @@ dependencies {
     implementation(project(":core:network"))
 
     implementation(libs.coroutines.core)
+    implementation(libs.javax.inject)
 
     testImplementation(libs.junit)
     testImplementation(libs.truth)
