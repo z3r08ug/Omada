@@ -1,3 +1,4 @@
+# Folders and files created by Android Studio
 *.iml
 .gradle
 /local.properties
@@ -12,5 +13,24 @@
 /captures
 .externalNativeBuild
 .cxx
-local.properties
 /.idea/kotlinc.xml
+
+# More IDE files
+.idea/
+*.ipr
+*.iws
+
+# Kotlin directory
+.kotlin/
+
+# Keystore files
+*.jks
+*.keystore
+
+# Gradle files
+.gradle/
+build/
+!build/kotlin
+
+# Local properties
+local.properties

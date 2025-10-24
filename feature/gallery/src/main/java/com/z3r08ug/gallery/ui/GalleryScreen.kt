@@ -1,5 +1,6 @@
 package com.z3r08ug.gallery.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
@@ -38,7 +39,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 @Composable
 fun GalleryScreen(
     innerPadding: PaddingValues,
-    viewModel: GalleryViewModel = hiltViewModel()
+    viewModel: GalleryViewModel = hiltViewModel(),
+    onPhotoClick: (Photo) -> Unit,
 ) {
     val photos by viewModel.photos.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
@@ -110,19 +112,23 @@ fun GalleryScreen(
             modifier = Modifier.fillMaxSize()
         ) {
             items(photos) { photo ->
-                PhotoGridItem(photo)
+                PhotoGridItem(photo = photo, onPhotoClick = onPhotoClick)
             }
         }
     }
 }
 
 @Composable
-fun PhotoGridItem(photo: Photo) {
+fun PhotoGridItem(
+    photo: Photo,
+    onPhotoClick: (Photo) -> Unit
+) {
     AsyncImage(
         model = photo.imageUrl,
         contentDescription = photo.title,
         modifier = Modifier
             .padding(dimensionResource(id = R.dimen.spacing_small))
             .aspectRatio(1f)
+            .clickable { onPhotoClick(photo) }
     )
 }

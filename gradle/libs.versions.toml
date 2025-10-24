@@ -24,6 +24,9 @@ retrofitSerialization = "1.0.0"
 hilt = "2.57.2"
 hiltNavigationCompose = "1.2.0"
 
+# navigation
+navigationCompose = "2.9.5"
+
 # test utils
 mockWebServer = "5.2.0"
 turbine = "1.2.1"
@@ -68,6 +71,9 @@ serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-jso
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
 hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
+
+# navigation
+androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 
 # test utils
 mockwebserver = { module = "com.squareup.okhttp3:mockwebserver", version.ref = "mockWebServer" }
